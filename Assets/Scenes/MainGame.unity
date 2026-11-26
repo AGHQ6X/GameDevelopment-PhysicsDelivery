@@ -11082,7 +11082,7 @@ MonoBehaviour:
   resetObjectPosition: {fileID: 772376657}
   resetPointPosition: {fileID: 2080259410}
   resetCameraPosition: {fileID: 1750082239}
-  next: {fileID: 0}
+  next: {fileID: 1837681676}
 --- !u!1 &1784708300
 GameObject:
   m_ObjectHideFlags: 0
@@ -11393,7 +11393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba91bdad7f92be9d993dc0b355f57ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActiveManager
-  active: {fileID: 1837681676}
+  active: {fileID: 1754458361}
 --- !u!4 &1865405481
 Transform:
   m_ObjectHideFlags: 0
