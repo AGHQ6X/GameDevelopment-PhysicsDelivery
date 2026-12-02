@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5f;
-    public ActiveManager manager;
+    private ActiveManager manager;
 
     private Rigidbody rb;
     private Vector2 moveInput;
@@ -17,11 +17,16 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (manager.active == null)
+        if (manager.paused)
         {
             moveInput = Vector2.zero;
+            
+            rb.isKinematic = true;
+
             return;
         }
+
+        rb.isKinematic = false;
 
         float horizontal = 0f;
         float vertical = 0f;
@@ -44,7 +49,7 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (manager.active == null)
+        if (manager.paused)
             return;
 
         Vector3 movement =

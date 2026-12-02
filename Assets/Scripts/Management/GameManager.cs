@@ -118,7 +118,9 @@ public class GameManager : MonoBehaviour
             statusText.text =
                 "YOU WIN!";
 
-            GameObject.FindWithTag("GameController").GetComponent<ActiveManager>().active = null;
+            ActiveManager am = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+            am.active = null;
+            am.paused = true;
         }
         // Move to next level
         else
@@ -134,6 +136,8 @@ public class GameManager : MonoBehaviour
         statusText.text =
             "GAME OVER";
 
-        GameObject.FindWithTag("GameController").GetComponent<ActiveManager>().active = null;
+        ActiveManager am = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+        am.active = null;
+        am.paused = true;
     }
 }

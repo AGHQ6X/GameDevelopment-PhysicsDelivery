@@ -2843,7 +2843,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 7
-  manager: {fileID: 1865405480}
 --- !u!54 &718759584
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10051,7 +10050,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d37054d74a2c7d1db0c88ed622b7a9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerCoin
-  targetScore: 3
+  targetScore: 2
   startingAttempts: 3
   deliveriesText: {fileID: 1962403784}
   attemptsText: {fileID: 1498449689}
@@ -11314,7 +11313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a38df15e43c4abe4ca1f4dac82f0729f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  targetScore: 1
+  targetScore: 2
   startingAttempts: 3
   deliveriesText: {fileID: 1962403784}
   attemptsText: {fileID: 1498449689}
@@ -11726,7 +11725,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerCoin
   targetScore: 1
-  startingAttempts: 3
+  startingAttempts: 1
   deliveriesText: {fileID: 1962403784}
   attemptsText: {fileID: 1498449689}
   statusText: {fileID: 2137351050}
@@ -11768,6 +11767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActiveManager
   active: {fileID: 1754458361}
+  paused: 0
 --- !u!4 &1865405481
 Transform:
   m_ObjectHideFlags: 0
