@@ -1,19 +1,19 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Rotating : MonoBehaviour
 {
     public Vector3 rotationSpeed = new Vector3(0f, 90f, 0f);
-    public bool isActive = true;
+
+    private ActiveManager manager;
+
+    void Start()
+    {
+        manager = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+    }
 
     void Update()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame)
-        {
-            isActive = !isActive;
-        }
-
-        if (isActive)
+        if (!manager.paused)
         {
             Vector3 rotationThisFrame =
                 rotationSpeed * Time.deltaTime;
