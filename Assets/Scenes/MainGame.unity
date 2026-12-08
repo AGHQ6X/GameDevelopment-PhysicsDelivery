@@ -10052,14 +10052,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerCoin
   targetScore: 2
   startingAttempts: 3
-  deliveriesText: {fileID: 1962403784}
-  attemptsText: {fileID: 1498449689}
-  statusText: {fileID: 2137351050}
-  coinsText: {fileID: 1900576155}
   isPlaying: 0
   resetObjectPosition: {fileID: 146839325}
   resetPointPosition: {fileID: 696746142}
   resetCameraPosition: {fileID: 172880872}
+  active: {fileID: 0}
   next: {fileID: 0}
   targetCoins: 3
   trigger: {fileID: 1506896382}
@@ -11315,14 +11312,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   targetScore: 2
   startingAttempts: 3
-  deliveriesText: {fileID: 1962403784}
-  attemptsText: {fileID: 1498449689}
-  statusText: {fileID: 2137351050}
-  coinsText: {fileID: 1900576155}
   isPlaying: 0
   resetObjectPosition: {fileID: 772376657}
   resetPointPosition: {fileID: 2080259410}
   resetCameraPosition: {fileID: 1750082239}
+  active: {fileID: 0}
   next: {fileID: 1837681676}
 --- !u!1001 &1767653259
 PrefabInstance:
@@ -11726,14 +11720,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerCoin
   targetScore: 1
   startingAttempts: 1
-  deliveriesText: {fileID: 1962403784}
-  attemptsText: {fileID: 1498449689}
-  statusText: {fileID: 2137351050}
-  coinsText: {fileID: 1900576155}
   isPlaying: 0
   resetObjectPosition: {fileID: 611034768}
   resetPointPosition: {fileID: 408234199}
   resetCameraPosition: {fileID: 1965524932}
+  active: {fileID: 0}
   next: {fileID: 1388744102}
   targetCoins: 1
   trigger: {fileID: 271881431}
@@ -11747,6 +11738,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1865405481}
   - component: {fileID: 1865405480}
+  - component: {fileID: 1865405482}
   m_Layer: 0
   m_Name: ActiveManager
   m_TagString: GameController
@@ -11767,6 +11759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActiveManager
   active: {fileID: 1754458361}
+  ui: {fileID: 1865405482}
   paused: 0
 --- !u!4 &1865405481
 Transform:
@@ -11783,6 +11776,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1865405482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865405479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19f82b46b8c3cb066af3d99c74c797a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
+  deliveriesText: {fileID: 1962403784}
+  attemptsText: {fileID: 1498449689}
+  statusText: {fileID: 2137351050}
+  coinsText: {fileID: 1900576155}
 --- !u!1 &1878756547
 GameObject:
   m_ObjectHideFlags: 0

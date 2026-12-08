@@ -4,12 +4,16 @@ using UnityEngine.InputSystem;
 public class ActiveManager : MonoBehaviour
 {
     public GameManager active;
+    public UIManager ui;
     public bool paused = false;
 
     private bool pausePressed = false;
 
     void Start()
     {
+        if (ui == null)
+            ui = GetComponent<UIManager>();
+
         if (active != null) active.Activate();
     }
 

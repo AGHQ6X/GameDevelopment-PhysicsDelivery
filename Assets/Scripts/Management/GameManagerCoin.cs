@@ -23,20 +23,12 @@ public class GameManagerCoin : GameManager
 
     protected override void UpdateUI()
     {
-        deliveriesText.text =
-            "Deliveries: " +
-            currentScore +
-            " / " +
-            targetScore;
+        active.ui.UpdateDeliveries(currentScore, targetScore);
 
-        attemptsText.text =
-            "Attempts: " +
-            currentAttempts;
+        active.ui.UpdateAttempts(currentAttempts);
 
-        coinsText.text =
-            "Coins: " +
-            currentCoins +
-            " / " +
-            targetCoins;
+        active.ui.UpdateCoins(currentCoins);
+        
+        active.ui.UpdateStatus("");
     }
 }
