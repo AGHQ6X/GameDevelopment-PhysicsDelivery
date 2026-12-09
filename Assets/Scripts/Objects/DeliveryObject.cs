@@ -3,10 +3,20 @@ using UnityEngine;
 public class DeliveryObject : MonoBehaviour
 {
     private Rigidbody rb;
+    private ActiveManager manager;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        manager = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+    }
+
+    void Update()
+    {
+        if (manager.paused)
+            rb.isKinematic = true;
+        else
+            rb.isKinematic = false;
     }
 
     public void ResetDelivery()

@@ -1,15 +1,9 @@
 using UnityEngine;
-using TMPro;
 
 public class GameManager : MonoBehaviour
 {
     public int targetScore = 3;
     public int startingAttempts = 3;
-
-    public TMP_Text deliveriesText;
-    public TMP_Text attemptsText;
-    public TMP_Text statusText;
-    public TMP_Text coinsText;
 
     protected int currentScore = 0;
     protected int currentAttempts;
@@ -21,13 +15,12 @@ public class GameManager : MonoBehaviour
     public Transform resetPointPosition;
     public Transform resetCameraPosition;
 
+    public ActiveManager active;
     public GameManager next;
 
     void Start()
     {
         currentAttempts = startingAttempts;
-
-        statusText.text = "";
 
         if (isPlaying) Activate();
     }
@@ -36,7 +29,8 @@ public class GameManager : MonoBehaviour
     {
         isPlaying = true;
 
-        GameObject.FindWithTag("GameController").GetComponent<ActiveManager>().active = this;
+        active = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+        active.active = this;
 
         GameObject.FindWithTag("ResetObject").transform.position = resetObjectPosition.position;
         GameObject.FindWithTag("ResetPoint").transform.position = resetPointPosition.position;
@@ -93,19 +87,10 @@ public class GameManager : MonoBehaviour
 
     protected virtual void UpdateUI()
     {
-        deliveriesText.text =
-            "Deliveries: " +
-            currentScore +
-            " / " +
-            targetScore;
-
-        attemptsText.text =
-            "Attempts: " +
-            currentAttempts;
-
-        coinsText.text =
-            "Coins: " +
-            currentCoins;
+        active.ui.UpdateDeliveries(currentScore, targetScore);
+        active.ui.UpdateAttempts(currentAttempts);
+        active.ui.UpdateCoins(-1);
+        active.ui.UpdateStatus("");
     }
 
     void WinGame()
@@ -115,10 +100,11 @@ public class GameManager : MonoBehaviour
         // No next level
         if (next == null)
         {
-            statusText.text =
-                "YOU WIN!";
+            active.ui.UpdateStatus("YOU WIN!");
 
-            GameObject.FindWithTag("GameController").GetComponent<ActiveManager>().active = null;
+            ActiveManager am = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+            am.active = null;
+            am.paused = true;
         }
         // Move to next level
         else
@@ -131,9 +117,10 @@ public class GameManager : MonoBehaviour
     {
         isPlaying = false;
 
-        statusText.text =
-            "GAME OVER";
+        active.ui.UpdateStatus("GAME OVER");
 
-        GameObject.FindWithTag("GameController").GetComponent<ActiveManager>().active = null;
+        ActiveManager am = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+        am.active = null;
+        am.paused = true;
     }
 }
