@@ -7,16 +7,7 @@ public class UIManager : MonoBehaviour
     public TMP_Text attemptsText;
     public TMP_Text statusText;
     public TMP_Text coinsText;
-
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
+    public TMP_Text pauseText;
 
     public void UpdateDeliveries(int current, int target)
     {
@@ -47,5 +38,13 @@ public class UIManager : MonoBehaviour
     public void UpdateStatus(string status)
     {
         statusText.text = status;
+    }
+
+    public void PauseToggle(bool paused)
+    {
+        if (paused)
+            pauseText.text = "||";
+        else
+            pauseText.text = "";
     }
 }

@@ -23,7 +23,7 @@ public class ActiveManager : MonoBehaviour
         {
             // Toggle pause if active
             if (!pausePressed && active != null)
-                paused = !paused;
+                PauseToggle();
 
             pausePressed = true;
         }
@@ -31,5 +31,12 @@ public class ActiveManager : MonoBehaviour
         {
             pausePressed = false;
         }
+    }
+
+    private void PauseToggle()
+    {
+        paused = !paused;
+
+        ui.PauseToggle(paused);
     }
 }
