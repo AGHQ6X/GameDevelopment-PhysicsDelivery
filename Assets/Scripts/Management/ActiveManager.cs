@@ -5,6 +5,8 @@ public class ActiveManager : MonoBehaviour
 {
     public GameManager active;
     public UIManager ui;
+    public MenuManager menu;
+
     public bool paused = false;
 
     private bool pausePressed = false;

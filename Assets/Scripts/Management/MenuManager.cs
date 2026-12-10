@@ -1,0 +1,52 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class MenuManager : MonoBehaviour
+{
+    private ActiveManager active;
+
+    public MenuButton selected;
+
+    private static bool upPressed = false;
+    private static bool downPressed = false;
+
+    void Start()
+    {
+        active = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+
+        selected.Select();
+    }
+
+    void Update()
+    {
+        if (active.menu != this) return;
+
+        // Move menu up
+        if (Keyboard.current.wKey.isPressed ||
+            Keyboard.current.upArrowKey.isPressed)
+        {
+            if (!upPressed)
+                selected = selected.ButtonUp();
+
+            upPressed = true;
+        }
+        else
+        {
+            upPressed = false;
+        }
+
+        // Move menu down
+        if (Keyboard.current.sKey.isPressed ||
+            Keyboard.current.downArrowKey.isPressed)
+        {
+            if (!downPressed)
+                selected = selected.ButtonDown();
+
+            downPressed = true;
+        }
+        else
+        {
+            downPressed = false;
+        }
+    }
+}
