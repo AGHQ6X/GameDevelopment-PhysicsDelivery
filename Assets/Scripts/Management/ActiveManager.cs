@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class ActiveManager : MonoBehaviour, MenuInterface
+public class ActiveManager : MenuInterface
 {
     public GameManager active;
     private GameManager firstLevel;
@@ -49,8 +49,10 @@ public class ActiveManager : MonoBehaviour, MenuInterface
     }
 
     // Triggered when the player wants to start the first level
-    public void MenuTrigger()
+    override public void MenuTrigger()
     {
+        Debug.Log("Triggered");
+
         if (active == null)
         {
             active = firstLevel;

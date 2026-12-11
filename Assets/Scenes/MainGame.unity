@@ -4004,6 +4004,7 @@ MonoBehaviour:
   text: {fileID: 983030129}
   buttonAbove: {fileID: 0}
   buttonBelow: {fileID: 1182906601}
+  menuEntry: {fileID: 1865405480}
 --- !u!114 &983030129
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4826,6 +4827,7 @@ MonoBehaviour:
   text: {fileID: 1182906602}
   buttonAbove: {fileID: 983030128}
   buttonBelow: {fileID: 1348069525}
+  menuEntry: {fileID: 0}
 --- !u!114 &1182906602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10596,6 +10598,7 @@ MonoBehaviour:
   text: {fileID: 1348069526}
   buttonAbove: {fileID: 1182906601}
   buttonBelow: {fileID: 0}
+  menuEntry: {fileID: 0}
 --- !u!114 &1348069526
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public interface MenuInterface
+public abstract class MenuInterface : MonoBehaviour
 {
-    public void MenuTrigger();
+    public abstract void MenuTrigger();
 }

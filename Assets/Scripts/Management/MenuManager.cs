@@ -48,5 +48,11 @@ public class MenuManager : MonoBehaviour
         {
             downPressed = false;
         }
+
+        // Check for enter button
+        if (Keyboard.current.enterKey.isPressed)
+        {
+            selected.ButtonPressed();
+        }
     }
 }
