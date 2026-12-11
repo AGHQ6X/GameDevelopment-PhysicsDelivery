@@ -4001,6 +4001,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aae98d234396165ec9e35f7037102c04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButton
+  text: {fileID: 983030129}
   buttonAbove: {fileID: 0}
   buttonBelow: {fileID: 1182906601}
 --- !u!114 &983030129
@@ -4822,6 +4823,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aae98d234396165ec9e35f7037102c04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButton
+  text: {fileID: 1182906602}
   buttonAbove: {fileID: 983030128}
   buttonBelow: {fileID: 1348069525}
 --- !u!114 &1182906602
@@ -10591,6 +10593,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aae98d234396165ec9e35f7037102c04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuButton
+  text: {fileID: 1348069526}
   buttonAbove: {fileID: 1182906601}
   buttonBelow: {fileID: 0}
 --- !u!114 &1348069526

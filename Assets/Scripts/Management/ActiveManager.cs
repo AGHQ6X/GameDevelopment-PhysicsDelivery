@@ -1,13 +1,15 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class ActiveManager : MonoBehaviour
+public class ActiveManager : MonoBehaviour, MenuInterface
 {
     public GameManager active;
+    private GameManager firstLevel;
+    
     public UIManager ui;
     public MenuManager menu;
 
-    public bool paused = false;
+    public bool paused = true;
 
     private bool pausePressed = false;
 
@@ -16,15 +18,19 @@ public class ActiveManager : MonoBehaviour
         if (ui == null)
             ui = GetComponent<UIManager>();
 
+        firstLevel = active;
+
         if (active != null) active.Activate();
+
+        paused = true;
     }
 
     void Update()
     {
         if (Keyboard.current.escapeKey.isPressed)
         {
-            // Toggle pause if active
-            if (!pausePressed && active != null)
+            // Toggle pause if active and not in menu
+            if (!pausePressed && active != null && menu == null)
                 PauseToggle();
 
             pausePressed = true;
@@ -40,5 +46,17 @@ public class ActiveManager : MonoBehaviour
         paused = !paused;
 
         ui.PauseToggle(paused);
+    }
+
+    // Triggered when the player wants to start the first level
+    public void MenuTrigger()
+    {
+        if (active == null)
+        {
+            active = firstLevel;
+            active.Activate();
+        }
+
+        paused = false;
     }
 }

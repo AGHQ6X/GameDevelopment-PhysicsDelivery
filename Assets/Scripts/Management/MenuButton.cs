@@ -3,15 +3,12 @@ using TMPro;
 
 public class MenuButton : MonoBehaviour
 {
-    private TMP_Text text;
+    public TMP_Text text;
 
     public MenuButton buttonAbove;
     public MenuButton buttonBelow;
 
-    void Start()
-    {
-        text = GetComponent<TMP_Text>();
-    }
+    public MenuInterface menuEntry;
 
     public void Select()
     {
@@ -41,5 +38,10 @@ public class MenuButton : MonoBehaviour
         this.Deselect();
 
         return buttonBelow;
+    }
+
+    public void ButtonPressed()
+    {
+        if (menuEntry != null) menuEntry.MenuTrigger();
     }
 }
