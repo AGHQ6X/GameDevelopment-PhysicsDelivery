@@ -30,7 +30,7 @@ public class ActiveManager : MenuInterface
         if (Keyboard.current.escapeKey.isPressed)
         {
             // Toggle pause if active and not in menu
-            if (!pausePressed && active != null && menu.GetActive())
+            if (!pausePressed && active != null && !menu.GetActive())
                 PauseToggle();
 
             pausePressed = true;
