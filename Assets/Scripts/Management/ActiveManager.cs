@@ -7,10 +7,9 @@ public class ActiveManager : MenuInterface
     private GameManager firstLevel;
     
     public UIManager ui;
-    public MenuManager menu;
+    public ActiveMenu menu;
 
     public bool paused = true;
-
     private bool pausePressed = false;
 
     void Start()
@@ -22,6 +21,7 @@ public class ActiveManager : MenuInterface
 
         if (active != null) active.Activate();
 
+        menu.MainMenu();
         paused = true;
     }
 
@@ -30,7 +30,7 @@ public class ActiveManager : MenuInterface
         if (Keyboard.current.escapeKey.isPressed)
         {
             // Toggle pause if active and not in menu
-            if (!pausePressed && active != null && menu == null)
+            if (!pausePressed && active != null && menu.GetActive())
                 PauseToggle();
 
             pausePressed = true;
@@ -59,7 +59,6 @@ public class ActiveManager : MenuInterface
 
         paused = false;
 
-        menu.gameObject.SetActive(false);
-        menu = null;
+        menu.CloseMenu();
     }
 }

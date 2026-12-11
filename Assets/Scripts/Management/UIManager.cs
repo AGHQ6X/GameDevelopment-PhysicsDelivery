@@ -5,7 +5,7 @@ public class UIManager : MonoBehaviour
 {
     public TMP_Text deliveriesText;
     public TMP_Text attemptsText;
-    public TMP_Text statusText;
+    public TMP_Text objectiveText;
     public TMP_Text coinsText;
     public TMP_Text pauseText;
 
@@ -35,9 +35,10 @@ public class UIManager : MonoBehaviour
                 current;
     }
 
-    public void UpdateStatus(string status)
+    public void UpdateObjective(int target)
     {
-        statusText.text = status;
+        objectiveText.text = "Deliver " + target + " objects.\n" +
+                             "Avoid the hazards.";
     }
 
     public void PauseToggle(bool paused)

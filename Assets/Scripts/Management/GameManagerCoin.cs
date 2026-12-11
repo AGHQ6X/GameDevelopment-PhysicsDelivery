@@ -24,11 +24,8 @@ public class GameManagerCoin : GameManager
     protected override void UpdateUI()
     {
         active.ui.UpdateDeliveries(currentScore, targetScore);
-
         active.ui.UpdateAttempts(currentAttempts);
-
         active.ui.UpdateCoins(currentCoins);
-        
-        active.ui.UpdateStatus("");
+        active.ui.UpdateObjective(targetScore);
     }
 }

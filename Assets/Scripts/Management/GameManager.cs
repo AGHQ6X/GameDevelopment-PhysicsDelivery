@@ -90,7 +90,7 @@ public class GameManager : MonoBehaviour
         active.ui.UpdateDeliveries(currentScore, targetScore);
         active.ui.UpdateAttempts(currentAttempts);
         active.ui.UpdateCoins(-1);
-        active.ui.UpdateStatus("");
+        active.ui.UpdateObjective(targetScore);
     }
 
     void WinGame()
@@ -100,11 +100,10 @@ public class GameManager : MonoBehaviour
         // No next level
         if (next == null)
         {
-            active.ui.UpdateStatus("YOU WIN!");
+            active.menu.YouWinMenu();
 
-            ActiveManager am = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
-            am.active = null;
-            am.paused = true;
+            active.active = null;
+            active.paused = true;
         }
         // Move to next level
         else
@@ -117,10 +116,9 @@ public class GameManager : MonoBehaviour
     {
         isPlaying = false;
 
-        active.ui.UpdateStatus("GAME OVER");
+        active.menu.GameOverMenu();
 
-        ActiveManager am = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
-        am.active = null;
-        am.paused = true;
+        active.active = null;
+        active.paused = true;
     }
 }

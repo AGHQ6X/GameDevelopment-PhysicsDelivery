@@ -19,7 +19,7 @@ public class MenuManager : MonoBehaviour
 
     void Update()
     {
-        if (active.menu != this) return;
+        if (!active.menu.IsActiveMenu(this)) return;
 
         // Move menu up
         if (Keyboard.current.wKey.isPressed ||
