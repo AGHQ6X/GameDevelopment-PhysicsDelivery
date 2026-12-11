@@ -51,8 +51,6 @@ public class ActiveManager : MenuInterface
     // Triggered when the player wants to start the first level
     override public void MenuTrigger()
     {
-        Debug.Log("Triggered");
-
         if (active == null)
         {
             active = firstLevel;
@@ -60,5 +58,8 @@ public class ActiveManager : MenuInterface
         }
 
         paused = false;
+
+        menu.gameObject.SetActive(false);
+        menu = null;
     }
 }
