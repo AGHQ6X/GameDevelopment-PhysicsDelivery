@@ -42,21 +42,7 @@ public class MenuButton : MonoBehaviour
 
     public void ButtonPressed()
     {
-        /* Exit game if there is no trigger object. This is both
-         * helpful for debugging and makes it easy to create exit
-         * buttons. The preprocessor directive allows the code to
-         * stop the application in both editor mode and export mode */
-        if (menuEntry == null)
-        {
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
-        }
-        else
-        {
+        if (menuEntry != null)
             menuEntry.MenuTrigger();
-        }
     }
 }

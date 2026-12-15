@@ -5,6 +5,7 @@ public class ActiveMenu : MonoBehaviour
     private MenuManager menu;
 
     public MenuManager main;
+    public MenuManager controlls;
     public MenuManager gameOver;
     public MenuManager youWin;
 
@@ -13,22 +14,30 @@ public class ActiveMenu : MonoBehaviour
         return menu != null;
     }
 
+    public void SetMenu(MenuManager newMenu)
+    {
+        menu = newMenu;
+        menu.gameObject.SetActive(true);
+    }
+
     public void MainMenu()
     {
-        menu = main;
-        menu.gameObject.SetActive(true);
+        SetMenu(main);
+    }
+
+    public void ControllsMenu()
+    {
+        SetMenu(controlls);
     }
 
     public void GameOverMenu()
     {
-        menu = gameOver;
-        menu.gameObject.SetActive(true);
+        SetMenu(gameOver);
     }
 
     public void YouWinMenu()
     {
-        menu = youWin;
-        menu.gameObject.SetActive(true);
+        SetMenu(youWin);
     }
 
     public void CloseMenu()

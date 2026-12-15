@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class MenuManager : MonoBehaviour
+public class MenuManager : MenuInterface
 {
     private ActiveManager active;
 
@@ -54,5 +54,14 @@ public class MenuManager : MonoBehaviour
         {
             selected.ButtonPressed();
         }
+    }
+
+    // Triggered when the player wants to select menu
+    override public void MenuTrigger()
+    {
+        ActiveMenu menu = GameObject.FindWithTag("GameController").GetComponent<ActiveMenu>();
+
+        menu.CloseMenu();
+        menu.SetMenu(this);
     }
 }
