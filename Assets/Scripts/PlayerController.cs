@@ -71,6 +71,18 @@ public class PlayerController : MonoBehaviour
             moveSpeed *
             Time.fixedDeltaTime
         );
+
+        /* Angle transform. The player now has an invisible box to make
+         * the front more flat to try and help with box pushing. The angle must be set based upon the current direction of movement */
+
+        if (movement.magnitude > 0f)
+        {
+            float angle = Vector2.SignedAngle(moveInput, Vector2.up);
+    
+            //Debug.Log("Move: " + moveInput + " | Rotation: " + angle);
+    
+            rb.rotation = Quaternion.Euler(0, angle, 0);
+        }
     }
 
     public void ResetPlayer()
