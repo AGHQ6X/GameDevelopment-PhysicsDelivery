@@ -89,7 +89,7 @@ public class GameManager : MonoBehaviour
     {
         active.ui.UpdateDeliveries(currentScore, targetScore);
         active.ui.UpdateAttempts(currentAttempts);
-        active.ui.UpdateCoins(-1);
+        active.ui.UpdateCoins(-1, 0);
         active.ui.UpdateObjective(targetScore);
     }
 

@@ -60,5 +60,6 @@ public class ActiveManager : MenuInterface
         paused = false;
 
         menu.CloseMenu();
+        ui.ShowUI();
     }
 }
