@@ -13,7 +13,7 @@ public class GameManagerCoin : GameManager
 
         currentCoins++;
 
-        UpdateUI();
+        active.ui.UpdateCoins(currentCoins, targetCoins);
 
         if (currentCoins >= targetCoins && trigger != null)
         {
@@ -24,11 +24,8 @@ public class GameManagerCoin : GameManager
     protected override void UpdateUI()
     {
         active.ui.UpdateDeliveries(currentScore, targetScore);
-
         active.ui.UpdateAttempts(currentAttempts);
-
-        active.ui.UpdateCoins(currentCoins);
-        
-        active.ui.UpdateStatus("");
+        active.ui.UpdateCoins(currentCoins, targetCoins);
+        active.ui.UpdateObjective(targetScore);
     }
 }

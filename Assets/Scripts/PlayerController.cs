@@ -31,16 +31,20 @@ public class PlayerController : MonoBehaviour
         float horizontal = 0f;
         float vertical = 0f;
 
-        if (Keyboard.current.aKey.isPressed)
+        if (Keyboard.current.aKey.isPressed ||
+            Keyboard.current.leftArrowKey.isPressed)
             horizontal = -1f;
 
-        if (Keyboard.current.dKey.isPressed)
+        if (Keyboard.current.dKey.isPressed ||
+            Keyboard.current.rightArrowKey.isPressed)
             horizontal = 1f;
 
-        if (Keyboard.current.sKey.isPressed)
+        if (Keyboard.current.sKey.isPressed ||
+            Keyboard.current.downArrowKey.isPressed)
             vertical = -1f;
 
-        if (Keyboard.current.wKey.isPressed)
+        if (Keyboard.current.wKey.isPressed ||
+            Keyboard.current.upArrowKey.isPressed)
             vertical = 1f;
 
         moveInput =
@@ -67,6 +71,18 @@ public class PlayerController : MonoBehaviour
             moveSpeed *
             Time.fixedDeltaTime
         );
+
+        /* Angle transform. The player now has an invisible box to make
+         * the front more flat to try and help with box pushing. The angle must be set based upon the current direction of movement */
+
+        if (movement.magnitude > 0f)
+        {
+            float angle = Vector2.SignedAngle(moveInput, Vector2.up);
+    
+            //Debug.Log("Move: " + moveInput + " | Rotation: " + angle);
+    
+            rb.rotation = Quaternion.Euler(0, angle, 0);
+        }
     }
 
     public void ResetPlayer()
