@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
-    public float moveSpeed = 5f;
+    public float moveSpeed = 6f;
+    public float pushForce = 50f;
     private ActiveManager manager;
 
     private Rigidbody rb;
@@ -70,6 +71,11 @@ public class PlayerController : MonoBehaviour
             movement *
             moveSpeed *
             Time.fixedDeltaTime
+        );
+        
+        rb.AddForce(
+            movement * moveSpeed * Time.fixedDeltaTime,
+            ForceMode.Impulse
         );
 
         /* Angle transform. The player now has an invisible box to make

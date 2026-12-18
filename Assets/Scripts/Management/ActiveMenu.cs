@@ -9,6 +9,11 @@ public class ActiveMenu : MonoBehaviour
     public MenuManager gameOver;
     public MenuManager youWin;
 
+    void Start()
+    {
+        menu = main;
+    }
+
     public bool GetActive()
     {
         return menu != null;
