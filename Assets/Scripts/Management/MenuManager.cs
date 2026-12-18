@@ -9,10 +9,14 @@ public class MenuManager : MenuInterface
 
     private static bool upPressed = false;
     private static bool downPressed = false;
+    private static bool enterPressed = false;
 
     void Start()
     {
         active = GameObject.FindWithTag("GameController").GetComponent<ActiveManager>();
+
+        if (!active.menu.IsActiveMenu(this))
+            gameObject.SetActive(false);
 
         selected.Select();
     }
@@ -52,7 +56,14 @@ public class MenuManager : MenuInterface
         // Check for enter button
         if (Keyboard.current.enterKey.isPressed)
         {
-            selected.ButtonPressed();
+            if (!enterPressed)
+                selected.ButtonPressed();
+
+            enterPressed = true;
+        }
+        else
+        {
+            enterPressed = false;
         }
     }
 
